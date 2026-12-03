@@ -117,10 +117,26 @@
                 </div>
             </div>
 
-            <div class="hero__media">
-                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600"
+            <div class="hero__media" data-hero-carousel>
+                <img class="hero__slide is-active"
+                    src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600"
                     alt="Warm, light-filled living room designed by Amblitz" fetchpriority="high">
-                <a href="pages/projects.html" class="float-card">
+                <img class="hero__slide"
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1600"
+                    alt="Modern luxury villa living room" loading="lazy">
+                <img class="hero__slide"
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600"
+                    alt="Contemporary kitchen and dining space" loading="lazy">
+                <img class="hero__slide"
+                    src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1600"
+                    alt="Modern timber-clad residence" loading="lazy">
+                <img class="hero__slide"
+                    src="https://images.unsplash.com/photo-1615875605825-5eb9bb5d52ac?q=80&w=1600"
+                    alt="Calm, neutral living space" loading="lazy">
+                <div class="hero__progress" aria-hidden="true">
+                    <span class="is-active"></span><span></span><span></span><span></span><span></span>
+                </div>
+                <a href="pages/project-detail.html?id=modern-luxury-villa" class="float-card">
                     <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=200" alt="">
                     <div>
                         <strong>Modern Luxury Villa</strong>
@@ -134,19 +150,19 @@
         <div class="marquee" aria-label="Our services">
             <div class="marquee__track">
                 <div class="marquee__group">
-                    <span>Interior Design</span><i>✦</i>
-                    <span>Space Planning</span><i>✦</i>
-                    <span>Lighting Design</span><i>✦</i>
-                    <span>Furniture &amp; Art</span><i>✦</i>
-                    <span>Colour &amp; Materials</span><i>✦</i>
+                    <span>Turnkey Projects</span><i>✦</i>
+                    <span>Bespoke Furniture</span><i>✦</i>
+                    <span>Design Consultancy</span><i>✦</i>
+                    <span>Furnishings &amp; Styling</span><i>✦</i>
+                    <span>Residential Interiors</span><i>✦</i>
                     <span>Commercial Interiors</span><i>✦</i>
                 </div>
                 <div class="marquee__group" aria-hidden="true">
-                    <span>Interior Design</span><i>✦</i>
-                    <span>Space Planning</span><i>✦</i>
-                    <span>Lighting Design</span><i>✦</i>
-                    <span>Furniture &amp; Art</span><i>✦</i>
-                    <span>Colour &amp; Materials</span><i>✦</i>
+                    <span>Turnkey Projects</span><i>✦</i>
+                    <span>Bespoke Furniture</span><i>✦</i>
+                    <span>Design Consultancy</span><i>✦</i>
+                    <span>Furnishings &amp; Styling</span><i>✦</i>
+                    <span>Residential Interiors</span><i>✦</i>
                     <span>Commercial Interiors</span><i>✦</i>
                 </div>
             </div>
@@ -200,7 +216,7 @@
                 </div>
 
                 <div class="showcase">
-                    <a href="pages/projects.html" class="work-card" data-reveal>
+                    <a href="pages/project-detail.html?id=modern-luxury-villa" class="work-card" data-reveal>
                         <div class="work-card__media">
                             <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1400"
                                 alt="Modern luxury villa living room" loading="lazy">
@@ -211,7 +227,7 @@
                         </div>
                     </a>
 
-                    <a href="pages/projects.html" class="work-card" data-reveal data-delay="120">
+                    <a href="pages/project-detail.html?id=serene-master-suite" class="work-card" data-reveal data-delay="120">
                         <div class="work-card__media">
                             <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=900"
                                 alt="Serene master suite with brass chandelier" loading="lazy">
@@ -222,7 +238,7 @@
                         </div>
                     </a>
 
-                    <a href="pages/projects.html" class="work-card" data-reveal data-delay="240">
+                    <a href="pages/project-detail.html?id=fine-dining-restaurant" class="work-card" data-reveal data-delay="240">
                         <div class="work-card__media">
                             <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900"
                                 alt="Fine dining restaurant interior" loading="lazy">
@@ -248,16 +264,15 @@
                         all under one roof.</p>
                 </div>
 
-                <div class="card-grid">
+                <div class="card-grid card-grid--4">
                     <article class="feature-card" data-reveal>
                         <div class="feature-card__top"><span class="feature-card__num">01</span><span
                                 class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
                                     stroke-width="1.6" aria-hidden="true">
                                     <path d="M3 8h10M9 4l4 4-4 4" />
                                 </svg></span></div>
-                        <h3>Interior Design</h3>
-                        <p>Complete design solutions from concept to completion, creating harmonious and functional
-                            spaces.</p>
+                        <h3>Turnkey Projects</h3>
+                        <p>End-to-end delivery from first concept to final handover — fully finished, furnished spaces ready to live in.</p>
                     </article>
                     <article class="feature-card" data-reveal data-delay="100">
                         <div class="feature-card__top"><span class="feature-card__num">02</span><span
@@ -265,8 +280,8 @@
                                     stroke-width="1.6" aria-hidden="true">
                                     <path d="M3 8h10M9 4l4 4-4 4" />
                                 </svg></span></div>
-                        <h3>Space Planning</h3>
-                        <p>Strategic layouts that maximise flow and function while preserving proportion and calm.</p>
+                        <h3>Bespoke Furniture</h3>
+                        <p>Custom pieces crafted to your exact specifications, made to fit perfectly and give every room its character.</p>
                     </article>
                     <article class="feature-card" data-reveal data-delay="200">
                         <div class="feature-card__top"><span class="feature-card__num">03</span><span
@@ -274,35 +289,17 @@
                                     stroke-width="1.6" aria-hidden="true">
                                     <path d="M3 8h10M9 4l4 4-4 4" />
                                 </svg></span></div>
-                        <h3>Colour &amp; Materials</h3>
-                        <p>Expert selection of palettes, stone, timber and textiles to set the perfect atmosphere.</p>
+                        <h3>Design Consultancy</h3>
+                        <p>Expert guidance on the decisions that matter, from concept development to material and finish selection.</p>
                     </article>
-                    <article class="feature-card" data-reveal>
+                    <article class="feature-card" data-reveal data-delay="300">
                         <div class="feature-card__top"><span class="feature-card__num">04</span><span
                                 class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
                                     stroke-width="1.6" aria-hidden="true">
                                     <path d="M3 8h10M9 4l4 4-4 4" />
                                 </svg></span></div>
-                        <h3>Furniture &amp; Art</h3>
-                        <p>Curated sourcing and bespoke pieces that complete the design vision with character.</p>
-                    </article>
-                    <article class="feature-card" data-reveal data-delay="100">
-                        <div class="feature-card__top"><span class="feature-card__num">05</span><span
-                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                                    stroke-width="1.6" aria-hidden="true">
-                                    <path d="M3 8h10M9 4l4 4-4 4" />
-                                </svg></span></div>
-                        <h3>Lighting Design</h3>
-                        <p>Layered lighting that enhances ambience and draws the eye to architectural detail.</p>
-                    </article>
-                    <article class="feature-card" data-reveal data-delay="200">
-                        <div class="feature-card__top"><span class="feature-card__num">06</span><span
-                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                                    stroke-width="1.6" aria-hidden="true">
-                                    <path d="M3 8h10M9 4l4 4-4 4" />
-                                </svg></span></div>
-                        <h3>Commercial Interiors</h3>
-                        <p>Sophisticated workplaces, hospitality and retail spaces that impress and inspire.</p>
+                        <h3>Furnishings &amp; Styling</h3>
+                        <p>Accessories, artwork and finishing touches, curated and placed to bring the whole space to life.</p>
                     </article>
                 </div>
             </div>
@@ -347,12 +344,79 @@
             </div>
         </section>
 
+        <!-- Instagram -->
+        <section class="section bg-paper">
+            <div class="container">
+                <div class="section-top" data-reveal>
+                    <div>
+                        <span class="tag">(06) — Follow the Studio</span>
+                        <h2>@amblitz<em>design</em></h2>
+                    </div>
+                    <a href="https://instagram.com/amblitzdesign" target="_blank" rel="noopener noreferrer"
+                        class="btn btn--outline">
+                        Follow on Instagram
+                        <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                stroke-width="1.6" aria-hidden="true">
+                                <path d="M4 12 12 4M5.5 4H12v6.5" />
+                            </svg></span>
+                    </a>
+                </div>
+
+                <div class="insta-grid">
+                    <a href="https://instagram.com/amblitzdesign" target="_blank" rel="noopener noreferrer"
+                        class="insta-card" data-reveal>
+                        <div class="insta-card__media">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=700" alt="" loading="lazy">
+                            <div class="insta-card__stats">
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14Z" fill="currentColor"/></svg> 2.4k</span>
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5a5.5 5 0 1 1 2.6 4.2L2.5 13l.8-2.6a4.7 4.7 0 0 1-.8-2.9Z" fill="currentColor"/></svg> 89</span>
+                            </div>
+                        </div>
+                        <p class="insta-card__caption">Elegant living spaces that tell your own story.</p>
+                    </a>
+                    <a href="https://instagram.com/amblitzdesign" target="_blank" rel="noopener noreferrer"
+                        class="insta-card" data-reveal data-delay="100">
+                        <div class="insta-card__media">
+                            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=700" alt="" loading="lazy">
+                            <div class="insta-card__stats">
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14Z" fill="currentColor"/></svg> 3.1k</span>
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5a5.5 5 0 1 1 2.6 4.2L2.5 13l.8-2.6a4.7 4.7 0 0 1-.8-2.9Z" fill="currentColor"/></svg> 124</span>
+                            </div>
+                        </div>
+                        <p class="insta-card__caption">Modern luxury meets timeless sophistication.</p>
+                    </a>
+                    <a href="https://instagram.com/amblitzdesign" target="_blank" rel="noopener noreferrer"
+                        class="insta-card" data-reveal data-delay="200">
+                        <div class="insta-card__media">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=700" alt="" loading="lazy">
+                            <div class="insta-card__stats">
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14Z" fill="currentColor"/></svg> 2.8k</span>
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5a5.5 5 0 1 1 2.6 4.2L2.5 13l.8-2.6a4.7 4.7 0 0 1-.8-2.9Z" fill="currentColor"/></svg> 96</span>
+                            </div>
+                        </div>
+                        <p class="insta-card__caption">The kitchen, reimagined as the heart of the home.</p>
+                    </a>
+                    <a href="https://instagram.com/amblitzdesign" target="_blank" rel="noopener noreferrer"
+                        class="insta-card" data-reveal data-delay="300">
+                        <div class="insta-card__media">
+                            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=700" alt="" loading="lazy">
+                            <div class="insta-card__stats">
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.3A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2.1C13.5 10.6 8 14 8 14Z" fill="currentColor"/></svg> 3.5k</span>
+                                <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5a5.5 5 0 1 1 2.6 4.2L2.5 13l.8-2.6a4.7 4.7 0 0 1-.8-2.9Z" fill="currentColor"/></svg> 142</span>
+                            </div>
+                        </div>
+                        <p class="insta-card__caption">A serene bedroom sanctuary, made for slow mornings.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- Testimonials -->
-        <section class="section section--tight-top">
+        <section class="section">
             <div class="container testimonials">
                 <div class="testimonials__side" data-reveal>
                     <div>
-                        <span class="tag">(06) — Kind Words</span>
+                        <span class="tag">(07) — Kind Words</span>
                         <h2>What our clients <em>say</em></h2>
                     </div>
                     <div class="slider-nav">
@@ -409,7 +473,7 @@
             <div class="container">
                 <div class="cta-panel dark" data-reveal>
                     <div class="cta-panel__body">
-                        <span class="tag">(07) — Start a Project</span>
+                        <span class="tag">(08) — Start a Project</span>
                         <h2>Let's design something <em>remarkable</em></h2>
                         <p>Tell us about your space and we will arrange a private consultation.</p>
                         <a href="pages/contact.html" class="btn btn--gold">

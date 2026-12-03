@@ -657,6 +657,47 @@ body.menu-open .menu-overlay__nav a:nth-child(5) { transition-delay: 0.2s; }
     animation: settle 1.8s var(--ease-out) both;
 }
 
+/* Cross-fading hero slides */
+.hero__slide {
+    opacity: 0;
+    transition: opacity 1.6s var(--ease);
+}
+
+.hero__slide.is-active {
+    opacity: 1;
+}
+
+.hero__progress {
+    position: absolute;
+    top: clamp(1rem, 2vw, 1.75rem);
+    right: clamp(1rem, 2vw, 1.75rem);
+    z-index: 2;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.hero__progress span {
+    position: relative;
+    width: 30px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+}
+
+.hero__progress span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.hero__progress span.is-active::after {
+    animation: progress 5.5s linear forwards;
+}
+
 /* Floating glass card on images */
 .float-card {
     position: absolute;
@@ -979,6 +1020,10 @@ body.menu-open .menu-overlay__nav a:nth-child(5) { transition-delay: 0.2s; }
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.card-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .feature-card {
@@ -2004,6 +2049,168 @@ body.menu-open .menu-overlay__nav a:nth-child(5) { transition-delay: 0.2s; }
 }
 
 /* --------------------------------------------------------------------------
+   22b. Instagram feed
+   -------------------------------------------------------------------------- */
+.insta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.insta-card {
+    display: block;
+}
+
+.insta-card__media {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--white);
+}
+
+.insta-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-out);
+}
+
+.insta-card__stats {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    background: rgba(12, 12, 12, 0.42);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease);
+}
+
+.insta-card__stats span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.insta-card__stats svg {
+    width: 16px;
+    height: 16px;
+}
+
+.insta-card:hover .insta-card__media img {
+    transform: scale(1.05);
+}
+
+.insta-card:hover .insta-card__stats,
+.insta-card:focus-visible .insta-card__stats {
+    opacity: 1;
+}
+
+.insta-card__caption {
+    padding: 1rem 0.25rem 0;
+    font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
+   22c. Project detail
+   -------------------------------------------------------------------------- */
+.project-page {
+    transition: opacity 0.6s var(--ease);
+}
+
+.project-page.is-loading {
+    opacity: 0;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.3s var(--ease), gap 0.3s var(--ease);
+}
+
+.back-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.back-link:hover {
+    gap: 0.85rem;
+    color: var(--ink);
+}
+
+.project-hero {
+    position: relative;
+    aspect-ratio: 16 / 8;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--paper);
+}
+
+.project-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: settle 1.8s var(--ease-out) both;
+}
+
+.project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+}
+
+.project-specs {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 0;
+}
+
+.project-specs div {
+    padding: 1.15rem 0;
+    background: none;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.project-specs div:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.project-body__text p {
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.8;
+}
+
+.project-body__text p:first-child {
+    font-family: var(--font-head);
+    font-size: clamp(1.45rem, 2.3vw, 2rem);
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.project-body__text p + p {
+    margin-top: 1.4rem;
+}
+
+@keyframes progress {
+    to { transform: scaleX(1); }
+}
+
+/* --------------------------------------------------------------------------
    23. Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 1180px) {
@@ -2021,6 +2228,10 @@ body.menu-open .menu-overlay__nav a:nth-child(5) { transition-delay: 0.2s; }
 
     .hero__bottom {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-grid--4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2086,6 +2297,28 @@ body.menu-open .menu-overlay__nav a:nth-child(5) { transition-delay: 0.2s; }
 
     .masonry {
         columns: 2;
+    }
+
+    .insta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-specs {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1.5rem;
+    }
+
+    .project-specs div:nth-last-child(2) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .project-hero {
+        aspect-ratio: 4 / 3;
     }
 
     .footer-top {

@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Header and menu live in a component; components.js calls these again once it loads.
     window.initHeader();
     window.initMobileMenu();
+    initHeroCarousel();
     initScrollAnimations();
     initCounters();
     initTestimonialSlider();
@@ -62,10 +63,46 @@ window.initMobileMenu = function () {
 };
 
 /* ============================================
-   SCROLL REVEAL
+   HERO CAROUSEL — cross-fading images
    ============================================ */
-function initScrollAnimations() {
-    const elements = document.querySelectorAll('[data-reveal]');
+function initHeroCarousel() {
+    const root = document.querySelector('[data-hero-carousel]');
+    if (!root) { return; }
+
+    const slides = root.querySelectorAll('.hero__slide');
+    const bars = root.querySelectorAll('.hero__progress span');
+    const progress = root.querySelector('.hero__progress');
+
+    if (slides.length < 2 || prefersReducedMotion) {
+        if (progress) { progress.remove(); }
+        return;
+    }
+
+    let index = 0;
+
+    const show = i => {
+        index = i % slides.length;
+        slides.forEach((slide, n) => slide.classList.toggle('is-active', n === index));
+        bars.forEach((bar, n) => {
+            bar.classList.remove('is-active');
+            if (n === index) {
+                void bar.offsetWidth; // restart the fill animation
+                bar.classList.add('is-active');
+            }
+        });
+    };
+
+    setInterval(() => show(index + 1), 5500);
+}
+
+/* ============================================
+   SCROLL REVEAL
+   Exposed so pages that render content later can reveal it.
+   ============================================ */
+window.initScrollAnimations = initScrollAnimations;
+
+function initScrollAnimations(root = document) {
+    const elements = root.querySelectorAll('[data-reveal]:not(.is-visible)');
     if (elements.length === 0) { return; }
 
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -212,9 +249,8 @@ function initProjectFilters() {
    GALLERY LIGHTBOX
    ============================================ */
 function initGalleryLightbox() {
-    const items = document.querySelectorAll('.masonry__item');
     const lightbox = document.querySelector('.lightbox');
-    if (items.length === 0 || !lightbox) { return; }
+    if (!lightbox) { return; }
 
     const img = lightbox.querySelector('.lightbox__img');
     const count = lightbox.querySelector('.lightbox__count');
@@ -223,14 +259,9 @@ function initGalleryLightbox() {
     const prevBtn = lightbox.querySelector('.lightbox__prev');
     const nextBtn = lightbox.querySelector('.lightbox__next');
 
-    const images = Array.from(items).map(item => {
-        const source = item.querySelector('img');
-        return {
-            // Request a larger rendition for the full-screen view
-            src: source.src.replace(/([?&])w=\d+/, '$1w=1800'),
-            alt: source.alt
-        };
-    });
+    // Items are read on each open, so galleries rendered after load are included
+    const collect = () => Array.from(document.querySelectorAll('.masonry__item'));
+    let images = [];
 
     let index = 0;
     let lastFocus = null;
@@ -262,7 +293,20 @@ function initGalleryLightbox() {
         if (lastFocus) { lastFocus.focus(); }
     };
 
-    items.forEach((item, i) => item.addEventListener('click', () => open(i)));
+    document.addEventListener('click', e => {
+        const item = e.target.closest('.masonry__item');
+        if (!item) { return; }
+        const items = collect();
+        images = items.map(el => {
+            const source = el.querySelector('img');
+            return {
+                // Request a larger rendition for the full-screen view
+                src: source.src.replace(/([?&])w=\d+/, '$1w=1800'),
+                alt: source.alt
+            };
+        });
+        open(items.indexOf(item));
+    });
     closeBtn.addEventListener('click', close);
     prevBtn.addEventListener('click', () => show(index - 1));
     nextBtn.addEventListener('click', () => show(index + 1));

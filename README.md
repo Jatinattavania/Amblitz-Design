@@ -7,6 +7,7 @@ A modern, minimal luxury website for Amblitz Design: white-led layouts with blac
 1. **Home** (`index.html`) - Hero section, services, featured projects, about preview, testimonials, CTA
 2. **About** (`pages/about.html`) - Company story, design philosophy, team members, process
 3. **Projects** (`pages/projects.html`) - Portfolio with filterable project categories
+   - **Project detail** (`pages/project-detail.html?id=...`) - Rendered from `js/projects-data.json`: story, specs, gallery with lightbox, related projects
 4. **Gallery** (`pages/gallery.html`) - Image gallery with lightbox functionality
 5. **Contact** (`pages/contact.html`) - Contact form with EmailJS integration, FAQ
 
@@ -29,6 +30,8 @@ amblitz/
 ├── js/
 │   ├── main.js             # Main JavaScript (navigation, animations, lightbox)
 │   ├── contact.js          # Contact form with EmailJS
+│   ├── project-detail.js   # Renders a project page from projects-data.json
+│   ├── projects-data.json  # Project content (title, specs, description, images)
 │   └── components.js       # Component loader for header/footer
 ├── components/
 │   ├── header.html         # Reusable header component
@@ -36,9 +39,10 @@ amblitz/
 ├── pages/
 │   ├── about.html          # About page
 │   ├── projects.html       # Projects/Portfolio page
+│   ├── project-detail.html # Single project page (?id=project-id)
 │   ├── gallery.html        # Gallery page
 │   └── contact.html        # Contact page
-└── images/                 # (Add your images here)
+└── images/                 # Local photography
 ```
 
 ## 🧩 Component System
