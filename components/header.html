@@ -1,19 +1,48 @@
-<header class="header">
-    <div class="container">
-        <a href="/index.html" class="logo">Amblitz<span>.</span></a>
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a href="{{base}}/index.html" class="logo" aria-label="Amblitz Design — Home">amblitz<span>.</span></a>
 
-        <nav class="nav-menu">
-            <a href="/Amblitz-Design/index.html" data-page="home">Home</a>
-            <a href="/Amblitz-Design/pages/about.html" data-page="about">About</a>
-            <a href="/Amblitz-Design/pages/projects.html" data-page="projects">Projects</a>
-            <a href="/Amblitz-Design/pages/gallery.html" data-page="gallery">Gallery</a>
-            <a href="/Amblitz-Design/pages/contact.html" data-page="contact">Contact</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="{{base}}/index.html" data-page="home">Home</a>
+            <a href="{{base}}/pages/about.html" data-page="about">About</a>
+            <a href="{{base}}/pages/projects.html" data-page="projects">Projects</a>
+            <a href="{{base}}/pages/gallery.html" data-page="gallery">Gallery</a>
+            <a href="{{base}}/pages/contact.html" data-page="contact">Contact</a>
         </nav>
 
-        <div class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <a href="{{base}}/pages/contact.html" class="btn site-header__cta">
+            Book a consultation
+            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                    aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg></span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+            aria-controls="menu-overlay">
+            <span class="nav-toggle__open">Menu</span>
+            <span class="nav-toggle__close">Close</span>
+            <span class="nav-toggle__lines" aria-hidden="true"></span>
+        </button>
     </div>
 </header>
+
+<div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <nav class="menu-overlay__nav" aria-label="Mobile">
+        <a href="{{base}}/index.html" data-page="home"><span>01</span>Home</a>
+        <a href="{{base}}/pages/about.html" data-page="about"><span>02</span>About</a>
+        <a href="{{base}}/pages/projects.html" data-page="projects"><span>03</span>Projects</a>
+        <a href="{{base}}/pages/gallery.html" data-page="gallery"><span>04</span>Gallery</a>
+        <a href="{{base}}/pages/contact.html" data-page="contact"><span>05</span>Contact</a>
+    </nav>
+    <div class="menu-overlay__foot">
+        <a href="{{base}}/pages/contact.html" class="btn btn--block">
+            Book a consultation
+            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                    aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg></span>
+        </a>
+        <a href="mailto:info@amblitzdesign.com">info@amblitzdesign.com</a>
+    </div>
+</div>

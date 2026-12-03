@@ -4,124 +4,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Modern Luxury Villa - A stunning residential project by Amblitz Design">
+    <meta name="description" content="A luxury interior design project by Amblitz Design.">
     <meta name="author" content="Amblitz Design">
-    <title>Modern Luxury Villa | Amblitz Design</title>
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Project | Amblitz Design">
+    <meta property="og:description" content="A luxury interior design project by Amblitz Design.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200">
+    <meta property="og:site_name" content="Amblitz Design">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+    <title>Project | Amblitz Design</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Inter:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="../css/styles.css">
-
-    <!-- AOS Library -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body>
-    <!-- Header -->
+<body data-page="projects">
     <div id="header-placeholder"></div>
 
-    <!-- Project Banner -->
-    <section class="project-banner">
-        <div class="project-banner-overlay"></div>
-        <div class="project-banner-content">
-            <h1 class="project-banner-title">Modern Luxury Villa</h1>
-            <span class="project-banner-category">Residential</span>
-        </div>
-    </section>
-
-    <!-- Project Detail Section -->
-    <section class="section" style="padding-top: 60px;">
-        <div class="container">
-            <div class="project-detail-grid">
-                <div class="project-detail-image" data-aos="fade-right">
-                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200"
-                        alt="Modern Luxury Villa">
-                </div>
-
-                <div class="project-detail-content" data-aos="fade-left">
-                    <span class="section-subtitle">Residential</span>
-                    <h1>Modern Luxury Villa</h1>
-                    <div class="divider" style="margin-left: 0;"></div>
-
-                    <p>This stunning modern villa represents the pinnacle of luxury residential design. Nestled in an
-                        exclusive neighborhood, the project seamlessly blends contemporary architecture with timeless
-                        elegance.</p>
-
-                    <p>Our design philosophy focused on creating an open, airy space that maximizes natural light while
-                        maintaining privacy and comfort. The use of premium materials, including Italian marble and
-                        custom millwork, creates a sophisticated atmosphere throughout.</p>
-
-                    <div class="project-meta">
-                        <div class="meta-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <strong>Location</strong>
-                                <span>Beverly Hills, CA</span>
-                            </div>
-                        </div>
-                        <div class="meta-item">
-                            <i class="fas fa-ruler-combined"></i>
-                            <div>
-                                <strong>Size</strong>
-                                <span>6,500 sq ft</span>
-                            </div>
-                        </div>
-                        <div class="meta-item">
-                            <i class="fas fa-calendar-alt"></i>
-                            <div>
-                                <strong>Completed</strong>
-                                <span>2024</span>
-                            </div>
-                        </div>
-                        <div class="meta-item">
-                            <i class="fas fa-tag"></i>
-                            <div>
-                                <strong>Category</strong>
-                                <span>Residential</span>
-                            </div>
-                        </div>
+    <main class="project-page is-loading" data-project-page>
+        <!-- Intro -->
+        <section class="page-intro">
+            <div class="container">
+                <a href="projects.html" class="back-link">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <path d="M13 8H3M7 4 3 8l4 4" />
+                    </svg>
+                    All projects
+                </a>
+                <div class="page-intro__grid">
+                    <div>
+                        <span class="tag" data-project-tag>(Project)</span>
+                        <h1 data-project-title>&nbsp;</h1>
+                    </div>
+                    <div class="page-intro__aside">
+                        <p data-project-lead></p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Related Projects -->
-    <section class="section" style="background-color: var(--black-light);">
+        <!-- Lead image -->
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <h2>Related Projects</h2>
-                <div class="divider"></div>
-            </div>
-
-            <div class="projects-grid" style="grid-template-columns: repeat(3, 1fr);">
-                <!-- Related projects will be dynamically loaded -->
+            <div class="project-hero">
+                <img src="data:," alt="" data-project-image>
             </div>
         </div>
-    </section>
 
-    <!-- Footer -->
+        <!-- Story + specs -->
+        <section class="section">
+            <div class="container project-body">
+                <dl class="specs project-specs" data-project-specs></dl>
+                <div class="project-body__text" data-project-description></div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="section section--tight-top" data-project-gallery-section>
+            <div class="container">
+                <div class="section-top" data-reveal>
+                    <div>
+                        <span class="tag">(Gallery)</span>
+                        <h2>Inside the <em>project</em></h2>
+                    </div>
+                    <p>Select any image to view it full screen.</p>
+                </div>
+                <div class="masonry" data-project-gallery></div>
+            </div>
+        </section>
+
+        <!-- Related -->
+        <section class="section bg-paper">
+            <div class="container">
+                <div class="section-top" data-reveal>
+                    <div>
+                        <span class="tag">(More Work)</span>
+                        <h2>Related <em>projects</em></h2>
+                    </div>
+                    <a href="projects.html" class="btn btn--outline">
+                        All projects
+                        <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                stroke-width="1.6" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" />
+                            </svg></span>
+                    </a>
+                </div>
+                <div class="work-grid" data-project-related></div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section">
+            <div class="container">
+                <div class="cta-panel dark" data-reveal>
+                    <div class="cta-panel__body">
+                        <span class="tag">Start a Project</span>
+                        <h2>Imagine what we could do <em>with yours</em></h2>
+                        <p>Tell us about your space and we will arrange a private consultation.</p>
+                        <a href="contact.html" class="btn btn--gold">
+                            Book a consultation
+                            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span>
+                        </a>
+                    </div>
+                    <div class="cta-panel__media">
+                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1200" alt=""
+                            loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <div id="footer-placeholder"></div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            duration: 800,
-            once: true
-        });
-    </script>
-    <script src="../js/components.js"></script>
+    <!-- Lightbox -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+        <button class="lightbox__close" type="button" aria-label="Close image viewer">
+            Close
+            <svg viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+        </button>
+        <button class="lightbox__nav lightbox__prev" type="button" aria-label="Previous image">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M13 8H3M7 4 3 8l4 4" />
+            </svg>
+        </button>
+        <figure class="lightbox__figure">
+            <img class="lightbox__img" src="data:," alt="">
+            <figcaption class="lightbox__caption">
+                <span class="lightbox__count"></span>
+                <span class="lightbox__title"></span>
+            </figcaption>
+        </figure>
+        <button class="lightbox__nav lightbox__next" type="button" aria-label="Next image">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+        </button>
+    </div>
+
     <script src="../js/main.js"></script>
+    <script src="../js/components.js"></script>
     <script src="../js/project-detail.js"></script>
 </body>
 

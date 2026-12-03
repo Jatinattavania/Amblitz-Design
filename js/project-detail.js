@@ -1,174 +1,145 @@
-// Project Detail Page - Dynamic Content Loader
-document.addEventListener('DOMContentLoaded', async function () {
-    // Get project ID from URL parameter
-    const urlParams = new URLSearchParams(window.location.search);
-    const projectId = urlParams.get('id');
+/* ============================================
+   AMBLITZ DESIGN - Project detail page
+   Renders one project from projects-data.json, chosen by ?id=
+   ============================================ */
 
+document.addEventListener('DOMContentLoaded', async function () {
+    const page = document.querySelector('[data-project-page]');
+    if (!page) { return; }
+
+    const projectId = new URLSearchParams(window.location.search).get('id');
     if (!projectId) {
-        console.error('No project ID provided');
-        window.location.href = 'projects.html';
+        window.location.replace('projects.html');
         return;
     }
 
     try {
-        // Fetch projects data
         const response = await fetch('../js/projects-data.json');
+        if (!response.ok) { throw new Error(`HTTP ${response.status}`); }
         const data = await response.json();
 
-        // Find the specific project
         const project = data.projects.find(p => p.id === projectId);
-
         if (!project) {
-            console.error('Project not found');
-            window.location.href = 'projects.html';
+            window.location.replace('projects.html');
             return;
         }
 
-        // Update page title
-        document.title = `${project.title} | Amblitz Design`;
-
-        // Update meta description
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-            metaDesc.content = `${project.title} - ${project.description[0]}`;
-        }
-
-        // Render banner
-        renderBanner(project);
-
-        // Render project details
-        renderProjectDetails(project);
-
-        // Render related projects
-        renderRelatedProjects(data.projects, project);
-
+        renderMeta(project);
+        renderIntro(project);
+        renderSpecs(project);
+        renderDescription(project);
+        renderGallery(project);
+        renderRelated(data.projects, project);
     } catch (error) {
         console.error('Error loading project data:', error);
+        renderError();
     }
+
+    page.classList.remove('is-loading');
+    if (window.initScrollAnimations) { window.initScrollAnimations(page); }
 });
 
-function renderBanner(project) {
-    const banner = document.querySelector('.project-banner');
-    banner.style.backgroundImage = `url('${project.mainImage}')`;
+const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[ch]));
 
-    const title = document.querySelector('.project-banner-title');
-    const category = document.querySelector('.project-banner-category');
+const withWidth = (url, width) => url.replace(/([?&])w=\d+/, `$1w=${width}`);
 
-    title.textContent = project.title;
-    category.textContent = project.category;
+function renderMeta(project) {
+    document.title = `${project.title} | Amblitz Design`;
+    const summary = `${project.title} — ${project.description[0]}`;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) { desc.content = summary; }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) { ogTitle.content = `${project.title} | Amblitz Design`; }
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) { ogDesc.content = summary; }
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    if (ogImage) { ogImage.content = withWidth(project.mainImage, 1200); }
 }
 
-function renderProjectDetails(project) {
-    const detailGrid = document.querySelector('.project-detail-grid');
+function renderIntro(project) {
+    document.querySelector('[data-project-tag]').textContent = `(Project) — ${project.category}`;
+    document.querySelector('[data-project-title]').textContent = project.title;
+    document.querySelector('[data-project-lead]').textContent = `${project.location} · ${project.completed}`;
 
-    detailGrid.innerHTML = `
-        <div class="project-detail-image" data-aos="fade-right">
-            <img src="${project.mainImage}" alt="${project.title}">
-        </div>
+    const img = document.querySelector('[data-project-image]');
+    img.src = withWidth(project.mainImage, 2000);
+    img.alt = project.title;
+}
 
-        <div class="project-detail-content" data-aos="fade-left">
-            ${project.description.map(para => `<p>${para}</p>`).join('')}
+function renderSpecs(project) {
+    const specs = [
+        ['Location', project.location],
+        ['Size', project.size],
+        ['Completed', project.completed],
+        ['Category', project.category]
+    ].filter(([, value]) => value && value !== 'N/A');
 
-            <div class="project-meta">
-                <div class="meta-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <strong>Location</strong>
-                        <span>${project.location}</span>
-                    </div>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-ruler-combined"></i>
-                    <div>
-                        <strong>Size</strong>
-                        <span>${project.size}</span>
-                    </div>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-calendar-alt"></i>
-                    <div>
-                        <strong>Completed</strong>
-                        <span>${project.completed}</span>
-                    </div>
-                </div>
-                <div class="meta-item">
-                    <i class="fas fa-tag"></i>
-                    <div>
-                        <strong>Category</strong>
-                        <span>${project.category}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
+    document.querySelector('[data-project-specs]').innerHTML = specs.map(([label, value]) => `
+        <div>
+            <dt>${escapeHtml(label)}</dt>
+            <dd>${escapeHtml(value)}</dd>
+        </div>`).join('');
+}
+
+function renderDescription(project) {
+    document.querySelector('[data-project-description]').innerHTML = project.description
+        .map((para, i) => `<p data-reveal${i ? ` data-delay="${i * 100}"` : ''}>${escapeHtml(para)}</p>`)
+        .join('');
 }
 
 function renderGallery(project) {
-    const galleryGrid = document.querySelector('.project-gallery-grid');
+    const grid = document.querySelector('[data-project-gallery]');
+    const section = document.querySelector('[data-project-gallery-section]');
+    const images = project.galleryImages || [];
 
-    // Generate gallery items
-    galleryGrid.innerHTML = project.galleryImages.map((image, index) => {
+    if (images.length === 0) {
+        section.remove();
+        return;
+    }
+
+    grid.innerHTML = images.map((src, i) => {
+        const label = `${project.title} — ${String(i + 1).padStart(2, '0')}`;
         return `
-            <div class="gallery-item" data-aos="fade-up">
-                <img src="${image}" alt="${project.title} Gallery ${index + 1}" loading="lazy">
-            </div>
-        `;
+            <button class="masonry__item" type="button" data-reveal>
+                <img src="${escapeHtml(withWidth(src, 900))}" alt="${escapeHtml(label)}" loading="lazy">
+                <span class="masonry__caption">${escapeHtml(label)}</span>
+            </button>`;
     }).join('');
 
-    // Calculate row spans after images load
-    const items = galleryGrid.querySelectorAll('.gallery-item');
-    items.forEach((item, index) => {
-        const img = item.querySelector('img');
-
-        // Set initial span while loading
-        item.style.gridRowEnd = 'span 25';
-
-        img.onload = function () {
-            const rowHeight = 10;
-            const height = img.naturalHeight;
-            const width = img.naturalWidth;
-            const itemWidth = item.offsetWidth;
-            const scaledHeight = (height / width) * itemWidth;
-            const rowSpan = Math.ceil(scaledHeight / rowHeight);
-            item.style.gridRowEnd = `span ${rowSpan}`;
-        };
-
-        // Handle cached images
-        if (img.complete) {
-            img.onload();
-        }
+    // Drop any photo that fails to load so the gallery never shows a broken tile
+    grid.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', () => {
+            img.closest('.masonry__item').remove();
+            if (!grid.querySelector('.masonry__item')) { section.remove(); }
+        });
     });
 }
 
-function renderRelatedProjects(allProjects, currentProject) {
-    const relatedGrid = document.querySelector('.projects-grid');
+function renderRelated(allProjects, current) {
+    const sameCategory = allProjects.filter(p => p.category === current.category && p.id !== current.id);
+    const others = allProjects.filter(p => p.category !== current.category && p.id !== current.id);
+    const related = [...sameCategory, ...others].slice(0, 3);
 
-    // Get projects from the same category, excluding current project
-    let relatedProjects = allProjects.filter(p =>
-        p.category === currentProject.category && p.id !== currentProject.id
-    );
+    document.querySelector('[data-project-related]').innerHTML = related.map((p, i) => `
+        <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="work-card" data-reveal${i ? ` data-delay="${i * 100}"` : ''}>
+            <div class="work-card__media">
+                <img src="${escapeHtml(withWidth(p.mainImage, 900))}" alt="${escapeHtml(p.title)}" loading="lazy">
+            </div>
+            <div class="work-card__meta">
+                <h3 class="work-card__title">${escapeHtml(p.title)}</h3>
+                <span class="chip">${escapeHtml(p.category)}</span>
+            </div>
+        </a>`).join('');
+}
 
-    // If less than 3 related projects, fill with other projects
-    if (relatedProjects.length < 3) {
-        const otherProjects = allProjects.filter(p =>
-            p.id !== currentProject.id && !relatedProjects.includes(p)
-        );
-        relatedProjects = [...relatedProjects, ...otherProjects];
-    }
-
-    // Take only first 3
-    relatedProjects = relatedProjects.slice(0, 3);
-
-    relatedGrid.innerHTML = relatedProjects.map((project, index) => {
-        const delay = (index + 1) * 100;
-        return `
-            <a href="project-detail.html?id=${project.id}" class="project-card" data-aos="fade-up" data-aos-delay="${delay}">
-                <img src="${project.mainImage}" alt="${project.title}">
-                <div class="project-overlay">
-                    <span>${project.category}</span>
-                    <h4>${project.title}</h4>
-                </div>
-            </a>
-        `;
-    }).join('');
+function renderError() {
+    document.querySelector('[data-project-title]').textContent = 'Project unavailable';
+    document.querySelector('[data-project-lead]').textContent =
+        'We could not load this project right now. Please return to the portfolio and try again.';
+    document.querySelector('.project-hero').remove();
+    document.querySelector('[data-project-gallery-section]').remove();
+    document.querySelector('.project-body').closest('.section').remove();
+    document.querySelector('[data-project-related]').closest('.section').remove();
 }
