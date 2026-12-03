@@ -11,6 +11,7 @@
     <meta name="author" content="Amblitz Design">
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
+    <meta name="theme-color" content="#FFFFFF">
     <link rel="canonical" href="https://amblitzdesign.com/">
 
     <!-- Open Graph / Facebook -->
@@ -34,8 +35,7 @@
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <!-- Schema.org structured data -->
     <script type="application/ld+json">
@@ -78,266 +78,359 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Inter:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body>
-    <!-- Header -->
+<body data-page="home">
     <div id="header-placeholder"></div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <span class="section-subtitle">Welcome to Amblitz Design</span>
-            <h1>Crafting <span>Luxurious</span> Living Spaces</h1>
-            <p>We transform ordinary spaces into extraordinary experiences through elegant design, meticulous
-                craftsmanship, and timeless sophistication.</p>
-            <div class="hero-buttons">
-                <a href="pages/projects.html" class="btn btn-primary">View Our Work</a>
-                <a href="pages/contact.html" class="btn btn-outline">Get in Touch</a>
+    <main>
+        <!-- Hero -->
+        <section class="container hero">
+            <div class="hero__text">
+                <div>
+                    <span class="tag rise">(01) — Luxury Interior Design Studio, New York</span>
+                    <h1 class="rise rise--2">Interiors<br>with quiet<br><em>intent.</em></h1>
+                    <div class="hero__actions rise rise--3">
+                        <a href="pages/projects.html" class="btn">
+                            Explore our work
+                            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero__bottom rise rise--3">
+                    <p>We design luxurious homes and spaces that feel calm, considered and entirely yours — from first
+                        sketch to final styling.</p>
+                    <div class="stats-inline">
+                        <div>150+<span>Projects</span></div>
+                        <div>12<span>Years</span></div>
+                        <div>50<span>Awards</span></div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </section>
 
-    <!-- Services Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-subtitle">What We Do</span>
-                <h2>Our Services</h2>
-                <div class="divider"></div>
-                <p>We offer comprehensive interior design services tailored to create spaces that reflect your unique
-                    style and elevate your everyday living.</p>
+            <div class="hero__media">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600"
+                    alt="Warm, light-filled living room designed by Amblitz" fetchpriority="high">
+                <a href="pages/projects.html" class="float-card">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=200" alt="">
+                    <div>
+                        <strong>Modern Luxury Villa</strong>
+                        Featured project · Residential
+                    </div>
+                </a>
             </div>
+        </section>
 
-            <div class="services-grid">
-                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="service-icon">
-                        <i class="fas fa-couch"></i>
-                    </div>
-                    <h4>Interior Design</h4>
-                    <p>Complete interior design solutions from concept to completion, creating harmonious and functional
-                        spaces.</p>
+        <!-- Services marquee -->
+        <div class="marquee" aria-label="Our services">
+            <div class="marquee__track">
+                <div class="marquee__group">
+                    <span>Interior Design</span><i>✦</i>
+                    <span>Space Planning</span><i>✦</i>
+                    <span>Lighting Design</span><i>✦</i>
+                    <span>Furniture &amp; Art</span><i>✦</i>
+                    <span>Colour &amp; Materials</span><i>✦</i>
+                    <span>Commercial Interiors</span><i>✦</i>
                 </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="service-icon">
-                        <i class="fas fa-pencil-ruler"></i>
-                    </div>
-                    <h4>Space Planning</h4>
-                    <p>Strategic layout design to maximize functionality and flow while maintaining aesthetic appeal.
-                    </p>
-                </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="service-icon">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h4>Color Consultation</h4>
-                    <p>Expert color selection and coordination to create the perfect atmosphere for your space.</p>
-                </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="service-icon">
-                        <i class="fas fa-chair"></i>
-                    </div>
-                    <h4>Furniture Selection</h4>
-                    <p>Curated furniture sourcing and custom pieces that perfectly complement your design vision.</p>
-                </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
-                    <div class="service-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h4>Lighting Design</h4>
-                    <p>Thoughtful lighting solutions that enhance ambiance and highlight architectural features.</p>
-                </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="600">
-                    <div class="service-icon">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <h4>Commercial Design</h4>
-                    <p>Sophisticated commercial spaces that impress clients and inspire productivity.</p>
+                <div class="marquee__group" aria-hidden="true">
+                    <span>Interior Design</span><i>✦</i>
+                    <span>Space Planning</span><i>✦</i>
+                    <span>Lighting Design</span><i>✦</i>
+                    <span>Furniture &amp; Art</span><i>✦</i>
+                    <span>Colour &amp; Materials</span><i>✦</i>
+                    <span>Commercial Interiors</span><i>✦</i>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Featured Projects Section -->
-    <section class="section" style="background-color: var(--black-light);">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-subtitle">Portfolio</span>
-                <h2>Featured Projects</h2>
-                <div class="divider"></div>
-                <p>Explore our collection of meticulously designed spaces that showcase our commitment to excellence and
-                    attention to detail.</p>
-            </div>
+        <!-- Studio statement -->
+        <section class="section">
+            <div class="container statement">
+                <span class="tag" data-reveal>(02) — The Studio</span>
+                <div>
+                    <p class="statement__text" data-reveal>Every space tells a story. We shape yours with
+                        <span class="inline-img"><img
+                                src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=300" alt=""
+                                loading="lazy"></span>
+                        classical elegance and contemporary ease, <span class="muted">obsessing over every
+                            <span class="inline-img"><img
+                                    src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=300"
+                                    alt="" loading="lazy"></span>
+                            detail so you never have to.</span></p>
 
-            <div class="projects-grid">
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800"
-                        alt="Modern Living Room">
-                    <div class="project-overlay">
-                        <span>Residential</span>
-                        <h4>Modern Luxury Villa</h4>
-                    </div>
-                </div>
-
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800"
-                        alt="Elegant Kitchen">
-                    <div class="project-overlay">
-                        <span>Kitchen</span>
-                        <h4>Contemporary Kitchen Design</h4>
-                    </div>
-                </div>
-
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=800"
-                        alt="Master Bedroom">
-                    <div class="project-overlay">
-                        <span>Bedroom</span>
-                        <h4>Serene Master Suite</h4>
+                    <div class="statement__foot" data-reveal>
+                        <p>With over a decade of experience in luxury interior design, our studio transforms residences
+                            and commercial spaces into environments that are as liveable as they are beautiful.</p>
+                        <a href="pages/about.html" class="btn btn--outline">
+                            Our story
+                            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span>
+                        </a>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <div class="text-center mt-3">
-                <a href="pages/projects.html" class="btn btn-outline">View All Projects</a>
+        <!-- Selected work -->
+        <section class="section section--tight-top">
+            <div class="container">
+                <div class="section-top" data-reveal>
+                    <div>
+                        <span class="tag">(03) — Selected Work</span>
+                        <h2>Spaces we're <em>proud</em> of</h2>
+                    </div>
+                    <a href="pages/projects.html" class="btn btn--outline">
+                        All projects
+                        <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                stroke-width="1.6" aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" />
+                            </svg></span>
+                    </a>
+                </div>
+
+                <div class="showcase">
+                    <a href="pages/projects.html" class="work-card" data-reveal>
+                        <div class="work-card__media">
+                            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1400"
+                                alt="Modern luxury villa living room" loading="lazy">
+                        </div>
+                        <div class="work-card__meta">
+                            <h3 class="work-card__title">Modern Luxury Villa</h3>
+                            <span class="chip">Residential</span>
+                        </div>
+                    </a>
+
+                    <a href="pages/projects.html" class="work-card" data-reveal data-delay="120">
+                        <div class="work-card__media">
+                            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=900"
+                                alt="Serene master suite with brass chandelier" loading="lazy">
+                        </div>
+                        <div class="work-card__meta">
+                            <h3 class="work-card__title">Serene Master Suite</h3>
+                            <span class="chip">Residential</span>
+                        </div>
+                    </a>
+
+                    <a href="pages/projects.html" class="work-card" data-reveal data-delay="240">
+                        <div class="work-card__media">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900"
+                                alt="Fine dining restaurant interior" loading="lazy">
+                        </div>
+                        <div class="work-card__meta">
+                            <h3 class="work-card__title">Fine Dining Restaurant</h3>
+                            <span class="chip">Commercial</span>
+                        </div>
+                    </a>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- About Preview Section -->
-    <section class="section">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image" data-aos="fade-right">
-                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800"
-                        alt="Amblitz Design Studio">
+        <!-- Services -->
+        <section class="section bg-paper">
+            <div class="container">
+                <div class="section-top" data-reveal>
+                    <div>
+                        <span class="tag">(04) — Services</span>
+                        <h2>Everything your space <em>needs</em></h2>
+                    </div>
+                    <p>Comprehensive interior design, tailored to reflect your unique style and elevate the everyday —
+                        all under one roof.</p>
                 </div>
 
-                <div class="about-content" data-aos="fade-left">
-                    <span class="section-subtitle">About Us</span>
-                    <h2>Creating Timeless <span class="text-gold">Elegance</span></h2>
-                    <div class="divider" style="margin-left: 0;"></div>
-                    <p>At Amblitz Design, we believe that every space tells a story. With over a decade of experience in
-                        luxury interior design, our team of passionate designers transforms visions into reality.</p>
-                    <p>We combine classical elegance with contemporary aesthetics to create spaces that are not only
-                        visually stunning but also functional and comfortable. Our commitment to quality craftsmanship
-                        and attention to detail sets us apart in the industry.</p>
-                    <a href="pages/about.html" class="btn btn-primary mt-2">Learn More</a>
+                <div class="card-grid">
+                    <article class="feature-card" data-reveal>
+                        <div class="feature-card__top"><span class="feature-card__num">01</span><span
+                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span></div>
+                        <h3>Interior Design</h3>
+                        <p>Complete design solutions from concept to completion, creating harmonious and functional
+                            spaces.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="100">
+                        <div class="feature-card__top"><span class="feature-card__num">02</span><span
+                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span></div>
+                        <h3>Space Planning</h3>
+                        <p>Strategic layouts that maximise flow and function while preserving proportion and calm.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="200">
+                        <div class="feature-card__top"><span class="feature-card__num">03</span><span
+                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span></div>
+                        <h3>Colour &amp; Materials</h3>
+                        <p>Expert selection of palettes, stone, timber and textiles to set the perfect atmosphere.</p>
+                    </article>
+                    <article class="feature-card" data-reveal>
+                        <div class="feature-card__top"><span class="feature-card__num">04</span><span
+                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span></div>
+                        <h3>Furniture &amp; Art</h3>
+                        <p>Curated sourcing and bespoke pieces that complete the design vision with character.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="100">
+                        <div class="feature-card__top"><span class="feature-card__num">05</span><span
+                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span></div>
+                        <h3>Lighting Design</h3>
+                        <p>Layered lighting that enhances ambience and draws the eye to architectural detail.</p>
+                    </article>
+                    <article class="feature-card" data-reveal data-delay="200">
+                        <div class="feature-card__top"><span class="feature-card__num">06</span><span
+                                class="feature-card__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span></div>
+                        <h3>Commercial Interiors</h3>
+                        <p>Sophisticated workplaces, hospitality and retail spaces that impress and inspire.</p>
+                    </article>
                 </div>
             </div>
+        </section>
 
-            <div class="stats-grid" data-aos="fade-up">
-                <div class="stat-item">
-                    <div class="stat-number" data-target="150" data-suffix="+">0+</div>
-                    <div class="stat-label">Projects Completed</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="12" data-suffix="+">0+</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="50" data-suffix="+">0+</div>
-                    <div class="stat-label">Design Awards</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="98" data-suffix="%">0%</div>
-                    <div class="stat-label">Client Satisfaction</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="section testimonials">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-subtitle">Testimonials</span>
-                <h2>What Our Clients Say</h2>
-                <div class="divider"></div>
-            </div>
-
-            <div class="testimonial-slider" data-aos="fade-up">
-                <div class="testimonial-item">
-                    <p class="testimonial-text">Amblitz Design transformed our home beyond our expectations. Their
-                        attention to detail and understanding of our vision was remarkable. Every room feels like a
-                        masterpiece.</p>
-                    <div class="testimonial-author">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150"
-                            alt="Sarah Johnson">
-                        <div class="testimonial-author-info">
-                            <h5>Sarah Johnson</h5>
-                            <span>Homeowner</span>
+        <!-- Numbers -->
+        <section class="section">
+            <div class="container">
+                <div class="panel dark" data-reveal>
+                    <div>
+                        <span class="tag">(05) — By the Numbers</span>
+                        <h2>A decade of <em>considered</em> design</h2>
+                        <p>We combine classical elegance with contemporary aesthetics, partnering with the finest
+                            craftsmen so every detail meets an uncompromising standard.</p>
+                        <a href="pages/about.html" class="btn btn--light">
+                            Meet the studio
+                            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span>
+                        </a>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat__num" data-target="150" data-suffix="+">150+</div>
+                            <div class="stat__label">Projects completed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__num" data-target="12" data-suffix="+">12+</div>
+                            <div class="stat__label">Years of practice</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__num" data-target="50" data-suffix="+">50+</div>
+                            <div class="stat__label">Design awards</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__num" data-target="98" data-suffix="%">98%</div>
+                            <div class="stat__label">Client satisfaction</div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="testimonial-item" style="display: none;">
-                    <p class="testimonial-text">Working with Amblitz was an absolute pleasure. They turned our office
-                        space into an inspiring environment that our team loves. Professional, creative, and truly
-                        exceptional.</p>
-                    <div class="testimonial-author">
-                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150"
-                            alt="Michael Chen">
-                        <div class="testimonial-author-info">
-                            <h5>Michael Chen</h5>
-                            <span>CEO, Tech Solutions</span>
-                        </div>
+        <!-- Testimonials -->
+        <section class="section section--tight-top">
+            <div class="container testimonials">
+                <div class="testimonials__side" data-reveal>
+                    <div>
+                        <span class="tag">(06) — Kind Words</span>
+                        <h2>What our clients <em>say</em></h2>
+                    </div>
+                    <div class="slider-nav">
+                        <button type="button" data-slide-prev aria-label="Previous testimonial">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                                aria-hidden="true">
+                                <path d="M13 8H3M7 4 3 8l4 4" />
+                            </svg>
+                        </button>
+                        <button type="button" data-slide-next aria-label="Next testimonial">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"
+                                aria-hidden="true">
+                                <path d="M3 8h10M9 4l4 4-4 4" />
+                            </svg>
+                        </button>
+                        <span class="slider-nav__count"><strong data-slide-current>01</strong> / 03</span>
                     </div>
                 </div>
 
-                <div class="testimonial-item" style="display: none;">
-                    <p class="testimonial-text">The team at Amblitz Design has an incredible eye for luxury and
-                        sophistication. They created a space that perfectly reflects our brand identity. Highly
-                        recommended!</p>
-                    <div class="testimonial-author">
-                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=150"
-                            alt="Emily Williams">
-                        <div class="testimonial-author-info">
-                            <h5>Emily Williams</h5>
-                            <span>Boutique Owner</span>
-                        </div>
+                <div class="quotes" data-slider data-reveal>
+                    <blockquote class="quote is-active">
+                        <p>Amblitz transformed our home beyond our expectations. Their understanding of our vision was
+                            remarkable — every room feels like a masterpiece.</p>
+                        <footer>
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150" alt=""
+                                loading="lazy">
+                            <div><cite>Sarah Johnson</cite><span>Homeowner</span></div>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="quote">
+                        <p>They turned our office into an inspiring environment our team truly loves. Professional,
+                            creative and exceptional at every stage.</p>
+                        <footer>
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150" alt=""
+                                loading="lazy">
+                            <div><cite>Michael Chen</cite><span>CEO, Tech Solutions</span></div>
+                        </footer>
+                    </blockquote>
+                    <blockquote class="quote">
+                        <p>An incredible eye for luxury and sophistication. They created a space that perfectly reflects
+                            our brand.</p>
+                        <footer>
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=150" alt=""
+                                loading="lazy">
+                            <div><cite>Emily Williams</cite><span>Boutique Owner</span></div>
+                        </footer>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section section--tight-top">
+            <div class="container">
+                <div class="cta-panel dark" data-reveal>
+                    <div class="cta-panel__body">
+                        <span class="tag">(07) — Start a Project</span>
+                        <h2>Let's design something <em>remarkable</em></h2>
+                        <p>Tell us about your space and we will arrange a private consultation.</p>
+                        <a href="pages/contact.html" class="btn btn--gold">
+                            Book a consultation
+                            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span>
+                        </a>
+                    </div>
+                    <div class="cta-panel__media">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200" alt=""
+                            loading="lazy">
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- CTA Section -->
-    <section class="section cta">
-        <div class="container">
-            <div data-aos="fade-up">
-                <span class="section-subtitle">Start Your Project</span>
-                <h2>Ready to Transform Your Space?</h2>
-                <p>Let's create something extraordinary together. Contact us today to schedule a consultation and begin
-                    your journey to a beautifully designed space.</p>
-                <a href="pages/contact.html" class="btn btn-primary">Schedule Consultation</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <div id="footer-placeholder"></div>
 
-    <!-- Scripts -->
     <script src="js/main.js"></script>
     <script src="js/components.js"></script>
 </body>

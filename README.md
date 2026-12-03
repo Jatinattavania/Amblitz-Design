@@ -1,6 +1,6 @@
 # Amblitz Design - Luxury Interior Design Website
 
-A luxurious, elegant website for Amblitz Design interior design company featuring a black and rich gold color scheme.
+A modern, minimal luxury website for Amblitz Design: white-led layouts with black and gold accents.
 
 ## 🌐 Pages
 
@@ -12,11 +12,12 @@ A luxurious, elegant website for Amblitz Design interior design company featurin
 
 ## 🎨 Design Features
 
-- **Color Scheme**: Black (#0A0A0A) + Rich Gold (#D4AF37)
-- **Typography**: Playfair Display (headings) + Lato (body)
-- **Fully Responsive**: Mobile-first design
-- **Animations**: Scroll-triggered animations, hover effects
-- **Lightbox**: Gallery image viewer with navigation
+- **Color Scheme**: White (#FFFFFF) and soft off-white (#F5F3EF), Black (#0C0C0C), Gold (#C4A46C, or #8E6E3B for small text on white)
+- **Typography**: Outfit (headings) + Inter (body)
+- **Style**: Split-screen hero, rounded photo cards, pill buttons with a gold arrow, scrolling services band, dark rounded panels
+- **Fully Responsive**: Full-screen mobile menu; layouts collapse cleanly to one column
+- **Animations**: Gentle scroll reveals and hover effects; respects reduced-motion settings
+- **Lightbox**: Gallery viewer with captions, counter and keyboard navigation
 
 ## 📁 Project Structure
 
@@ -50,7 +51,8 @@ The header and footer are maintained as separate reusable components:
 Components are loaded dynamically via `js/components.js`. This ensures:
 - **DRY principle**: No repeated code across pages
 - **Easy maintenance**: Update header/footer in one place
-- **Automatic active states**: Navigation highlights current page automatically
+- **Automatic active states**: Each page sets `<body data-page="...">` and the matching nav link is highlighted
+- **Works at any URL**: Component links use `{{base}}`, which `components.js` replaces with a relative path, so the site works on localhost, a domain root, or a GitHub Pages sub-folder
 
 ## 📧 EmailJS Setup (Contact Form)
 
@@ -93,7 +95,7 @@ To enable the contact form to send emails to your inbox:
 
 ## 🛠️ Local Development
 
-Simply open `index.html` in a browser, or use a local server:
+The header and footer are loaded with `fetch()`, so run a local server (opening `index.html` directly will not load them):
 
 ```bash
 # Using Python
@@ -120,10 +122,10 @@ php -S localhost:8000
 Edit CSS variables in `css/styles.css`:
 ```css
 :root {
-    --gold: #D4AF37;          /* Primary gold */
-    --gold-light: #E8C547;    /* Light gold */
-    --black: #0A0A0A;         /* Primary black */
-    --black-light: #1A1A1A;   /* Card backgrounds */
+    --black: #0C0C0C;         /* Primary black */
+    --paper: #F5F3EF;         /* Soft off-white surfaces */
+    --gold: #C4A46C;          /* Gold accents and large type */
+    --gold-deep: #8E6E3B;     /* Gold for small text on white */
 }
 ```
 
@@ -131,8 +133,8 @@ Edit CSS variables in `css/styles.css`:
 Update Google Fonts link in HTML files and CSS:
 ```css
 :root {
-    --font-heading: 'Playfair Display', serif;
-    --font-body: 'Lato', sans-serif;
+    --font-head: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
 }
 ```
 

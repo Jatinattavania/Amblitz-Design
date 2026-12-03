@@ -10,6 +10,7 @@
         content="contact interior designer, schedule consultation, Amblitz Design contact, interior design inquiry, New York interior designer">
     <meta name="author" content="Amblitz Design">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#FFFFFF">
     <link rel="canonical" href="https://amblitzdesign.com/pages/contact.html">
 
     <!-- Open Graph / Facebook -->
@@ -28,8 +29,7 @@
     <meta name="twitter:image" content="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 
     <!-- Schema.org ContactPage structured data -->
     <script type="application/ld+json">
@@ -61,190 +61,169 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Inter:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="../css/styles.css">
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- EmailJS SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 
-<body>
-    <!-- Header -->
+<body data-page="contact">
     <div id="header-placeholder"></div>
 
-    <!-- Page Header -->
-    <section class="page-header"
-        style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000');">
-        <div class="page-header-content">
-            <h1>Contact Us</h1>
-            <!-- <div class="breadcrumb">
-                <a href="../index.html">Home</a>
-                <span>/</span>
-                <span>Contact</span>
-            </div> -->
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-subtitle">Get In Touch</span>
-                <h2>Let's Start a Conversation</h2>
-                <div class="divider"></div>
-                <p>Ready to transform your space? We'd love to hear from you. Fill out the form below or reach out
-                    directly.</p>
+    <main>
+        <!-- Intro -->
+        <section class="page-intro">
+            <div class="container page-intro__grid">
+                <div>
+                    <span class="tag rise">(Contact) — Get in Touch</span>
+                    <h1 class="rise rise--2">Let's talk about your <em>space.</em></h1>
+                </div>
+                <div class="page-intro__aside rise rise--3">
+                    <p>Every remarkable space starts with a conversation. Share a few details and a member of our
+                        studio will be in touch.</p>
+                </div>
             </div>
+        </section>
 
-            <div class="contact-grid">
-                <!-- Contact Information -->
-                <div class="contact-info" data-aos="fade-right">
-                    <h3>Contact Information</h3>
-
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h5>Our Studio</h5>
-                            <p>123 Design Street<br>New York, NY 10001</p>
+        <!-- Contact -->
+        <section class="section section--tight-top">
+            <div class="container contact-layout">
+                <div data-reveal>
+                    <dl class="info-cards">
+                        <div class="info-card">
+                            <dt>Studio</dt>
+                            <dd>123 Design Street<br>New York, NY 10001</dd>
                         </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h5>Phone</h5>
-                            <p>+1 (555) 123-4567</p>
+                        <div class="info-card">
+                            <dt>Telephone</dt>
+                            <dd><a href="tel:+15551234567">+1 (555) 123-4567</a></dd>
                         </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h5>Email</h5>
-                            <p>info@amblitzdesign.com</p>
+                        <div class="info-card">
+                            <dt>Email</dt>
+                            <dd><a href="mailto:info@amblitzdesign.com">info@amblitzdesign.com</a></dd>
                         </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <i class="fas fa-clock"></i>
-                        <div>
-                            <h5>Business Hours</h5>
-                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM</p>
+                        <div class="info-card">
+                            <dt>Hours</dt>
+                            <dd>Mon – Fri, 9am – 6pm<br>Sat, 10am – 4pm</dd>
                         </div>
-                    </div>
+                    </dl>
 
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <div class="socials">
+                        <a href="#">Instagram</a>
+                        <a href="#">Pinterest</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">Facebook</a>
                     </div>
                 </div>
 
-                <!-- Contact Form -->
-                <div class="contact-form" data-aos="fade-left">
-                    <h3 class="mb-2">Send Us a Message</h3>
+                <div class="form-panel" data-reveal data-delay="120">
+                    <h2>Send us a <em>message</em></h2>
+                    <p class="form-panel__note">Fields marked * are required.</p>
 
-                    <div id="form-message" class="form-message"></div>
+                    <div id="form-message" class="form-message" role="status" aria-live="polite"></div>
 
-                    <form id="contact-form">
+                    <form id="contact-form" novalidate>
                         <div class="form-row">
-                            <div class="form-group">
-                                <label for="first-name">First Name *</label>
-                                <input type="text" id="first-name" name="first_name" placeholder="Enter your first name"
-                                    required>
+                            <div class="field">
+                                <label for="first-name">First name *</label>
+                                <input type="text" id="first-name" name="first_name" placeholder="Jane"
+                                    autocomplete="given-name" required>
                             </div>
-
-                            <div class="form-group">
-                                <label for="last-name">Last Name *</label>
-                                <input type="text" id="last-name" name="last_name" placeholder="Enter your last name"
-                                    required>
+                            <div class="field">
+                                <label for="last-name">Last name *</label>
+                                <input type="text" id="last-name" name="last_name" placeholder="Smith"
+                                    autocomplete="family-name" required>
                             </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        <div class="field">
+                            <label for="email">Email address *</label>
+                            <input type="email" id="email" name="email" placeholder="jane@example.com"
+                                autocomplete="email" required>
                         </div>
 
-                        <div class="form-group">
-                            <label for="message">Your Message *</label>
-                            <textarea id="message" name="message" placeholder="Tell us about your project..."
-                                required></textarea>
+                        <div class="field">
+                            <label for="message">Tell us about your project *</label>
+                            <textarea id="message" name="message"
+                                placeholder="The space, the style you love, your timeline…" required></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <button type="submit" class="btn btn--block">
+                            Send message
+                            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span>
+                        </button>
                     </form>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Map Section -->
-    <section class="section py-0">
-        <div
-            style="width: 100%; height: 400px; background-color: var(--black-light); display: flex; align-items: center; justify-content: center;">
-            <div class="text-center">
-                <i class="fas fa-map-marked-alt text-gold" style="font-size: 4rem; margin-bottom: 1rem;"></i>
-                <h3>Visit Our Studio</h3>
-                <p class="text-gold">123 Design Street, New York, NY 10001</p>
-                <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-outline mt-2">
-                    <i class="fas fa-directions"></i> Get Directions
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-subtitle">FAQ</span>
-                <h2>Frequently Asked Questions</h2>
-                <div class="divider"></div>
-            </div>
-
-            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
-                <div class="service-card" data-aos="fade-up" data-aos-delay="100" style="text-align: left;">
-                    <h4 class="text-gold mb-1">What areas do you serve?</h4>
-                    <p class="mb-0">We primarily serve the New York metropolitan area, but we also take on select
-                        projects nationwide and internationally for larger residential and commercial projects.</p>
-                </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="200" style="text-align: left;">
-                    <h4 class="text-gold mb-1">What is your design process?</h4>
-                    <p class="mb-0">Our process includes initial consultation, concept development, design refinement,
-                        implementation, and final styling. Each phase is collaborative, ensuring your vision is
-                        realized.</p>
-                </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="300" style="text-align: left;">
-                    <h4 class="text-gold mb-1">How much does a project cost?</h4>
-                    <p class="mb-0">Project costs vary based on scope, size, and requirements. We offer various service
-                        packages and provide detailed proposals after the initial consultation.</p>
-                </div>
-
-                <div class="service-card" data-aos="fade-up" data-aos-delay="400" style="text-align: left;">
-                    <h4 class="text-gold mb-1">How long does a project take?</h4>
-                    <p class="mb-0">Project timelines depend on complexity and scope. A single room refresh may take 4-6
-                        weeks, while full home renovations typically take 4-8 months.</p>
+        <!-- Visit -->
+        <section class="section section--tight-top">
+            <div class="container">
+                <div class="visit" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?q=80&w=2000"
+                        alt="Amblitz Design studio" loading="lazy">
+                    <div class="visit__card">
+                        <span class="tag">(Visit Us)</span>
+                        <h2>Our New York <em>studio</em></h2>
+                        <p>123 Design Street, New York, NY 10001</p>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=123+Design+Street+New+York+NY+10001"
+                            target="_blank" rel="noopener noreferrer" class="btn">
+                            Get directions
+                            <span class="btn__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" />
+                                </svg></span>
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
+        <!-- FAQ -->
+        <section class="section section--tight-top">
+            <div class="container faq-layout">
+                <div data-reveal>
+                    <span class="tag">(FAQ)</span>
+                    <h2>Frequently asked <em>questions</em></h2>
+                </div>
+
+                <div class="faq" data-reveal data-delay="120">
+                    <details>
+                        <summary>What areas do you serve?</summary>
+                        <p>We primarily serve the New York metropolitan area, and also take on select residential and
+                            commercial projects nationwide and internationally.</p>
+                    </details>
+                    <details>
+                        <summary>What is your design process?</summary>
+                        <p>Our process moves through consultation, concept development, design refinement,
+                            implementation and final styling. Each phase is collaborative, so your vision is fully
+                            realised.</p>
+                    </details>
+                    <details>
+                        <summary>How much does a project cost?</summary>
+                        <p>Costs vary with scope, size and requirements. We offer a range of service packages and
+                            provide a detailed proposal after the initial consultation.</p>
+                    </details>
+                    <details>
+                        <summary>How long does a project take?</summary>
+                        <p>Timelines depend on complexity and scope. A single room may take 4–6 weeks, while full home
+                            renovations typically take 4–8 months.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <div id="footer-placeholder"></div>
 
-    <!-- Scripts -->
     <script src="../js/main.js"></script>
     <script src="../js/components.js"></script>
     <script src="../js/contact.js"></script>

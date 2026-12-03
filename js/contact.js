@@ -209,7 +209,6 @@ function validateField(field) {
         const errorEl = document.createElement('span');
         errorEl.className = 'field-error';
         errorEl.textContent = errorMessage;
-        errorEl.style.cssText = 'color: #e74c3c; font-size: 0.8rem; display: block; margin-top: 4px;';
         field.parentElement.appendChild(errorEl);
     } else {
         field.classList.remove('error');

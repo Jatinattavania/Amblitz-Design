@@ -1,85 +1,87 @@
 /* ============================================
    AMBLITZ DESIGN - Component Loader
-   Loads reusable header and footer components
+   Loads the shared header and footer into every page.
+   Links inside components use {{base}}, which is replaced
+   with a relative path so the site works at any URL
+   (localhost, a domain root, or a GitHub Pages sub-folder).
    ============================================ */
 
+function getBasePath() {
+    return window.location.pathname.includes('/pages/') ? '..' : '.';
+}
+
 /**
- * Loads an HTML component from a file and injects it into a placeholder element.
+ * Fetches a component, fills in {{base}} and injects it into a placeholder.
  * @param {string} componentPath - Path to the component HTML file
  * @param {string} placeholderId - ID of the placeholder element
- * @param {Function} callback - Optional callback after component is loaded
  */
-async function loadComponent(componentPath, placeholderId, callback) {
+async function loadComponent(componentPath, placeholderId) {
+    const placeholder = document.getElementById(placeholderId);
+    if (!placeholder) { return false; }
+
     try {
         const response = await fetch(componentPath);
-
         if (!response.ok) {
             throw new Error(`Failed to load component: ${componentPath}`);
         }
 
         const html = await response.text();
-        const placeholder = document.getElementById(placeholderId);
-
-        if (placeholder) {
-            placeholder.innerHTML = html;
-            placeholder.classList.add('component-loaded');
-
-            if (callback && typeof callback === 'function') {
-                callback();
-            }
-        }
+        placeholder.innerHTML = html.replaceAll('{{base}}', getBasePath());
+        placeholder.classList.add('component-loaded');
+        return true;
     } catch (error) {
         console.error('Component loading error:', error);
+        return false;
     }
 }
 
 /**
- * Sets the active navigation link based on current page
+ * Highlights navigation links matching the page's <body data-page="...">.
  */
 function setActiveNavLink() {
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('.nav-menu a');
+    const page = document.body.dataset.page;
+    if (!page) { return; }
 
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-
-        const linkPath = link.getAttribute('href');
-        const dataPage = link.getAttribute('data-page');
-
-        // Check if current path matches
-        if (currentPath === linkPath ||
-            currentPath.endsWith(linkPath) ||
-            (dataPage === 'home' && (currentPath === '/' || currentPath.endsWith('index.html')))) {
-            link.classList.add('active');
+    document.querySelectorAll('[data-page]').forEach(link => {
+        if (link === document.body) { return; }
+        const isActive = link.dataset.page === page;
+        link.classList.toggle('active', isActive);
+        if (isActive) {
+            link.setAttribute('aria-current', 'page');
         }
     });
 }
 
-/**
- * Initialize all components on page load
- */
-async function initComponents() {
-    // Determine base path based on current page location
-    const isInSubfolder = window.location.pathname.includes('/pages/');
-    const basePath = isInSubfolder ? '..' : '.';
+function initFooter() {
+    const year = document.querySelector('[data-year]');
+    if (year) { year.textContent = new Date().getFullYear(); }
 
-    // Load header
-    await loadComponent(
-        `${basePath}/components/header.html`,
-        'header-placeholder',
-        () => {
-            setActiveNavLink();
-            window.initMobileMenu(); // Re-initialize mobile menu after header loads
-            window.initHeader(); // Re-initialize header scroll effect
-        }
-    );
-
-    // Load footer
-    await loadComponent(
-        `${basePath}/components/footer.html`,
-        'footer-placeholder'
-    );
+    const backTop = document.querySelector('[data-back-top]');
+    if (backTop) {
+        backTop.addEventListener('click', e => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 }
 
-// Initialize components when DOM is ready
+async function initComponents() {
+    const base = getBasePath();
+
+    const [headerLoaded, footerLoaded] = await Promise.all([
+        loadComponent(`${base}/components/header.html`, 'header-placeholder'),
+        loadComponent(`${base}/components/footer.html`, 'footer-placeholder')
+    ]);
+
+    if (headerLoaded) {
+        setActiveNavLink();
+        window.initHeader();
+        window.initMobileMenu();
+    }
+
+    if (footerLoaded) {
+        initFooter();
+    }
+}
+
 document.addEventListener('DOMContentLoaded', initComponents);
